@@ -1,0 +1,65 @@
+micronaut:
+  application:
+    name: alarm-button
+
+  server:
+    port: 8080
+    idle-timeout: -1m
+
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+    netty:
+      max-request-size: 10MB
+
+    cors:
+      enabled: true
+      configurations:
+        web:
+          allowedMethods:
+            - GET
+            - POST
+            - PUT
+            - DELETE
+
+  http:
+    client:
+      read-timeout: 45s
+
+  router:
+    static-resources:
+      ui:
+        enabled: true
+        mapping: "/ui/**"
+        paths:
+          - "classpath:ui/"
+linphone:
+  # Автоподнятие входящих: фоновый опрос "calls" и команда "answer" (раз в N мс).
+  auto-answer: true
+  auto-answer-interval-ms: 1500
+  # Усиление громкости динамика в dB (playback_gain_db в linphonerc). По умолчанию 6 — погромче.
+  playback-gain-db: 6
+  # Включить видеозвонки: linphonec -V, auto_answer_with_video=1 и секция [video] в linphonerc.
+  video-enabled: true
+  # Pi Camera v2 (CSI): запускать linphonec через libcamerify для совместимости libcamera↔V4L2.
+  # Включить если video14 (ISP) не передаёт. Требует пакет libcamera-v4l2.
+  use-libcamerify: true
+alarm:
+  settings:
+      password: "income159753#@!"
+gpio:
+  enabled: true
+  # BCM pin (физический пин 7 = BCM 4)
+  bcm-pin: 4
+  # Чип для gpiomon (когда sysfs недоступен, напр. Bookworm/Pi5)
+  gpiochip: gpiochip0
+  # Trigger on HIGH (кнопка с pull-down). false = pull-up.
+  trigger-on-high: true
+  # Секунд после звонка, в течение которых повторное нажатие GPIO не вызывает новый звонок (защита от цикла).
+  cooldown-seconds: 15
+  # Путь к WAV-файлу гудка при нажатии кнопки (пусто = без гудка). Пример: data/beep.wav
+  beep-wav-path: data/beep.wav
+  # ALSA-устройство для гудка (узнать: aplay -l, затем aplay -q -D plughw:1,0 data/beep.wav). Пусто = default.
+  # beep-alsa-device: plughw:1,0

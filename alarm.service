@@ -1,0 +1,25 @@
+[Unit]
+Description=Alarm button service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/alarm
+ExecStart=/usr/bin/java $JAVA_OPTS -jar alarm-0.1.jar
+# systemd: java обычно выходит 143 при stop (SIGTERM)
+SuccessExitStatus=143
+# Если linphonec не хочет завершаться, не зависаем надолго
+TimeoutStopSec=12
+# Завершить linphonec при остановке сервиса (освободить порт/видео)
+ExecStopPost=/bin/bash -c '/usr/bin/linphonecsh exit 2>/dev/null || true; /usr/bin/pkill -u pi -x linphonec 2>/dev/null || true'
+Restart=always
+RestartSec=5
+# Adjust heap for Raspberry Pi if needed
+Environment="JAVA_OPTS=-Xms128m -Xmx512m"
+# Чтобы гудок шёл на USB (card 3), задайте ALSA_CARD по номеру из «aplay -l».
+Environment=ALSA_CARD=3
+
+[Install]
+WantedBy=multi-user.target

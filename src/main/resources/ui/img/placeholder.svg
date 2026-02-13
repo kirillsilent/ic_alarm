@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#16a34a" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="700" rx="32" fill="#0b1224"/>
+  <rect x="36" y="36" width="1128" height="628" rx="26" fill="url(#g)" opacity="0.55"/>
+  <g fill="none" stroke="#e2e8f0" stroke-opacity="0.35">
+    <path d="M90 560 C 240 410, 420 410, 570 560 S 900 710, 1110 560" stroke-width="6"/>
+    <circle cx="220" cy="250" r="74" stroke-width="6"/>
+    <circle cx="960" cy="280" r="52" stroke-width="6"/>
+  </g>
+  <text x="60" y="110" font-family="system-ui,Segoe UI,Roboto,Arial" font-size="42" fill="#e2e8f0" fill-opacity="0.85">
+    0@B8=:0 1C45B 70<5=5=0
+  </text>
+  <text x="60" y="165" font-family="system-ui,Segoe UI,Roboto,Arial" font-size="22" fill="#e2e8f0" fill-opacity="0.65">
+    ;02=0O AB@0=8F0: B>;L:> 87>1@065=85 8 :=>?:0 =0AB@>5:
+  </text>
+</svg>
+

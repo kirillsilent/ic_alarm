@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="/ui/app.css"/>
+    <script defer src="/ui/app.js"></script>
+    <title>Настройки</title>
+</head>
+<body class="settings">
+<div id="settings_lock_modal" class="modal-overlay">
+  <div class="modal">
+    <h2>Пароль</h2>
+    <input id="settings_pw_input" type="password" placeholder="Введите пароль" autocomplete="off"/>
+    <p id="settings_pw_err" class="msg" style="color:#fecaca;min-height:18px"></p>
+    <button id="settings_pw_btn" class="primary">Войти</button>
+  </div>
+</div>
+<div id="settings_content" style="display:none">
+<header class="top">
+    <a class="back" href="/">←</a>
+    <div class="title">Настройки</div>
+</header>
+
+<main class="page">
+    <section class="card">
+        <h2>Связь (SIP)</h2>
+        <div class="grid">
+            <label class="field">
+                <span>Сервер</span>
+                <input id="sip_server" type="text" placeholder="host или host:port"/>
+            </label>
+            <label class="field">
+                <span>Кому звонить (оператор)</span>
+                <input id="sip_operator" type="text" placeholder="номер или sip:..."/>
+            </label>
+            <label class="field">
+                <span>Логин SIP</span>
+                <input id="sip_user" type="text" placeholder="например 1001"/>
+            </label>
+            <label class="field">
+                <span>Пароль SIP</span>
+                <input id="sip_pass" type="password" placeholder="пароль"/>
+            </label>
+        </div>
+        <div class="row">
+            <button id="btn_save_sip" class="primary">Сохранить</button>
+            <button id="btn_get_sip" class="ghost">Получить SIP</button>
+            <button id="btn_test_call" class="ghost">Тест звонка</button>
+        </div>
+        <div id="sip_msg" class="msg" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>Устройства</h2>
+        <div class="grid">
+            <label class="field">
+                <span>Камера</span>
+                <select id="dev_camera_select" class="select"></select>
+            </label>
+            <label class="field">
+                <span>Микрофон</span>
+                <select id="dev_mic_select" class="select"></select>
+            </label>
+            <label class="field">
+                <span>Динамик</span>
+                <select id="dev_spk_select" class="select"></select>
+            </label>
+            <label class="field field-volume">
+                <span>Громкость динамика <output id="dev_volume_value" for="dev_volume">6</output> dB</span>
+                <input id="dev_volume" type="range" min="0" max="12" step="1" value="6" class="volume-slider"/>
+            </label>
+        </div>
+        <div class="row">
+            <button id="btn_save_devices" class="primary">Сохранить и применить</button>
+            <button id="btn_scan_devices" class="ghost">Обновить список</button>
+        </div>
+        <div id="dev_msg" class="msg" aria-live="polite"></div>
+        <div id="ln_msg" class="msg" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>Сеть (Wi-Fi)</h2>
+        <div class="grid">
+            <label class="field">
+                <span>Интерфейс</span>
+                <select id="net_ifname" class="select">
+                    <option value="wlan0">wlan0 (Wi-Fi)</option>
+                    <option value="eth0">eth0 (Ethernet)</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Wi-Fi сеть (SSID)</span>
+                <select id="net_wifi_select" class="select"></select>
+            </label>
+            <label class="field">
+                <span>Пароль Wi-Fi</span>
+                <input id="net_wifi_pass" type="password" placeholder="пароль (для открытой сети пусто)"/>
+            </label>
+            <label class="field">
+                <span>Режим IPv4</span>
+                <select id="net_mode" class="select">
+                    <option value="dhcp">DHCP (авто)</option>
+                    <option value="static">Static (ручной)</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>IP адрес</span>
+                <input id="net_ip" type="text" placeholder="192.168.1.50"/>
+            </label>
+            <label class="field">
+                <span>Prefix (mask)</span>
+                <input id="net_prefix" type="number" min="1" max="32" value="24"/>
+            </label>
+            <label class="field">
+                <span>Gateway</span>
+                <input id="net_gateway" type="text" placeholder="192.168.1.1"/>
+            </label>
+            <label class="field">
+                <span>DNS 1</span>
+                <input id="net_dns1" type="text" placeholder="1.1.1.1"/>
+            </label>
+            <label class="field">
+                <span>DNS 2</span>
+                <input id="net_dns2" type="text" placeholder="8.8.8.8"/>
+            </label>
+        </div>
+        <div class="row">
+            <button id="btn_scan_wifi" class="ghost">Сканировать сети</button>
+            <button id="btn_apply_network" class="primary">Сохранить и применить</button>
+        </div>
+        <div id="net_msg" class="msg" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>План</h2>
+        <p class="msg">Изображение плана на главной странице. Форматы: PNG, JPG, WebP, GIF, SVG.</p>
+        <div class="row">
+            <input type="file" id="plan_file" accept="image/*" style="max-width:280px"/>
+            <button id="btn_upload_plan" class="primary">Загрузить</button>
+        </div>
+        <div id="plan_msg" class="msg" aria-live="polite"></div>
+    </section>
+</main>
+</div>
+</body>
+</html>
+
